@@ -1,0 +1,316 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #642344,
+            #35152e 55%,
+            #160d20
+        );
+
+    font-family: 'DM Sans', sans-serif;
+    color: #fff2f6;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+.screen {
+    display: none;
+
+    width: 100%;
+    max-width: 760px;
+
+    min-height: 700px;
+
+    padding: 45px 30px;
+
+    text-align: center;
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    border: 1px solid #ffffff25;
+    border-radius: 28px;
+
+    background: #ffffff09;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 25px 90px #00000055;
+}
+
+.screen.active {
+    display: flex;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitle {
+    color: #f5a8c3;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 65px);
+    margin: 15px 0;
+}
+
+h1 span, h2 span {
+    color: #ff9fbe;
+    font-style: italic;
+}
+
+.heart {
+    color: #ff7da9;
+    font-size: 55px;
+    margin: 20px;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+        text-shadow: 0 0 35px #ff5b9b;
+    }
+}
+
+.apology-message {
+    max-width: 570px;
+    line-height: 1.9;
+    font-size: 17px;
+    color: #f6dce6;
+    margin: 20px auto;
+}
+
+.special-text {
+    color: #ffb4cb;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-style: italic;
+    margin: 15px 0 30px;
+}
+
+.main-button {
+    background: linear-gradient(
+        120deg,
+        #d44779,
+        #a92f67
+    );
+
+    border: 1px solid #ffb0ca;
+    border-radius: 50px;
+
+    color: white;
+
+    padding: 16px 25px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 9px 30px #d4477940;
+
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.2);
+}
+
+.footer {
+    color: #d9a6b9;
+    margin-top: 35px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#gallery {
+    justify-content: flex-start;
+}
+
+#gallery h2 {
+    font-size: 42px;
+}
+
+.counter {
+    color: #f4a9c4;
+    letter-spacing: 3px;
+    margin: 15px;
+    font-size: 11px;
+}
+
+.photo-frame {
+    width: min(100%, 490px);
+    height: 390px;
+
+    padding: 10px;
+
+    background: #fff1f5;
+    border-radius: 20px;
+
+    box-shadow: 0 18px 60px #00000066;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#photo {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+}
+
+#photo[hidden] {
+    display: none;
+}
+
+#empty-message {
+    color: #75465a;
+    padding: 20px;
+}
+
+.love-message {
+    color: #ffe5ed;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 22px;
+
+    line-height: 1.6;
+
+    max-width: 620px;
+
+    margin: 25px 0;
+
+    min-height: 65px;
+}
+
+.animate {
+    animation: photoReveal 0.8s ease;
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.navigation {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.arrow-button {
+    height: 50px;
+    width: 50px;
+
+    border-radius: 50%;
+
+    color: white;
+
+    background: #ffffff18;
+
+    border: 1px solid #ffffff55;
+
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -40px;
+
+    color: #ff9fbd66;
+
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 0;
+    }
+
+    .screen {
+        min-height: 100vh;
+        min-height: 100svh;
+
+        border-radius: 0;
+        border: none;
+
+        padding: 35px 20px;
+    }
+
+    .photo-frame {
+        height: 42vh;
+        min-height: 220px;
+    }
+
+    .love-message {
+        font-size: 19px;
+    }
+
+    .apology-message {
+        font-size: 15px;
+    }
+
+}
